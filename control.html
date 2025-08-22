@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control PS4 Nave Espacial</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #2b0036, #0d0014);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+  }
+
+  .scene {
+    position: relative;
+    width: 400px;
+    height: 400px;
+  }
+
+  .control {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(180deg);
+    width: 280px;
+    height: 180px;
+    background: #222;
+    border-radius: 80px;
+    box-shadow: 0 0 40px rgba(150, 0, 200, 0.7);
+  }
+
+  .stick, .button {
+    position: absolute;
+    background: #333;
+    border-radius: 50%;
+  }
+
+  .stick {
+    width: 50px;
+    height: 50px;
+    top: 65px;
+    background: radial-gradient(circle at 30% 30%, #666, #111);
+  }
+
+  .stick.left { left: 50px; }
+  .stick.right { right: 50px; }
+
+  .dpad {
+    position: absolute;
+    left: 20px;
+    top: 65px;
+    width: 60px;
+    height: 60px;
+  }
+  .dpad div {
+    position: absolute;
+    background: #444;
+    border-radius: 8px;
+  }
+  .dpad .up { top: 0; left: 20px; width: 20px; height: 20px; }
+  .dpad .down { bottom: 0; left: 20px; width: 20px; height: 20px; }
+  .dpad .left { top: 20px; left: 0; width: 20px; height: 20px; }
+  .dpad .right { top: 20px; right: 0; width: 20px; height: 20px; }
+
+  .buttons {
+    position: absolute;
+    right: 20px;
+    top: 65px;
+    width: 60px;
+    height: 60px;
+  }
+  .buttons div {
+    position: absolute;
+    font-size: 20px;
+    color: white;
+    animation: abduct 4s infinite;
+  }
+  .buttons .triangle { top: 0; left: 20px; color: #00ff7f; }
+  .buttons .circle { right: 0; top: 20px; color: #ff3b3b; animation-delay: .3s; }
+  .buttons .cross { bottom: 0; left: 20px; color: #3b9bff; animation-delay: .6s; }
+  .buttons .square { left: 0; top: 20px; color: #ff66ff; animation-delay: .9s; }
+
+  @keyframes abduct {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-80px); opacity: 0.5; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .ray {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(200,0,255,0.6), transparent);
+    transform: translate(-50%, -10%);
+    filter: blur(20px);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .thruster {
+    position: absolute;
+    bottom: -20px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(255,100,200,0.9), transparent);
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: thrusterPulse 1s infinite;
+  }
+  .thruster.left { left: 60px; }
+  .thruster.right { right: 60px; }
+
+  @keyframes thrusterPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.5); opacity: 1; }
+  }
+
+  .particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,150,255,0.8);
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: fly 1s linear forwards;
+  }
+
+  @keyframes fly {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(60px) scale(0.2); opacity: 0; }
+  }
+
+  .stars {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: twinkle 5s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+
+  .footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #d18fff;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene">
+    <div class="stars"></div>
+    <div class="ray"></div>
+    <div class="control">
+      <div class="stick left"></div>
+      <div class="stick right"></div>
+      <div class="dpad">
+        <div class="up"></div>
+        <div class="down"></div>
+        <div class="left"></div>
+        <div class="right"></div>
+      </div>
+      <div class="buttons">
+        <div class="triangle">△</div>
+        <div class="circle">○</div>
+        <div class="cross">✕</div>
+        <div class="square">☐</div>
+      </div>
+      <div class="thruster left"></div>
+      <div class="thruster right"></div>
+    </div>
+  </div>
+  <div class="footer">Xat.com/Wanderful</div>
+
+<script>
+function spawnParticles() {
+  const control = document.querySelector('.control');
+  ['left','right'].forEach(side => {
+    const thruster = document.querySelector(`.thruster.${side}`);
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = (thruster.offsetLeft + 10 + Math.random()*10 - 5) + 'px';
+    p.style.top = (thruster.offsetTop + 30) + 'px';
+    control.appendChild(p);
+    setTimeout(()=> p.remove(), 1000);
+  });
+}
+
+setInterval(spawnParticles, 300);
+</script>
+</body>
+</html>
